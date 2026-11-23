@@ -1,3 +1,4 @@
+
 import Head from 'next/head'
 import styles from '@/styles/Publications.module.css'
 import Seo from '@/components/Seo'
@@ -22,7 +23,7 @@ const GROUPS = [
       {
         title: 'Predictive ANN Model for Multi-Effect Distillation System Output',
         authors: <>Rahul Deharkar, Param Soni, <span className={styles.authorHighlight}><b>Ayush Singh</b></span></>,
-        venue: 'Conference Paper, ICAWTM-25, Springer-Nature · PDEU',
+        venue: 'Conference Paper, ICAWTM-25, Springer Nature · PDEU',
       },
       {
         title: 'Physics-Aligned Modeling and Multi-Objective Fitness Function Development for Design Optimization of a Batch Reverse Osmosis System',
@@ -37,7 +38,7 @@ const GROUPS = [
       {
         title: '3D-Printed Mandibular Implants Without a Bone Graft: A Novel Surgical Technique',
         authors: <><span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Neev Kansara, Pavan Kumar Gurrala</>,
-        venue: 'Paper, ICEDMAM 2026',
+        venue: 'Conference Paper, ICEDMAM 2026',
       },
     ],
   },
@@ -59,12 +60,29 @@ const GROUPS = [
       {
         title: 'Design of Lattice-Based Structures for Mitigating Snow-Avalanche Impact via Granular-Fluid CFD Modeling',
         authors: <><span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Manish Kumar, Pranab Kumar Mohapatra</>,
-        venue: 'IIT Gandhinagar · targeting journal submission within 6 months',
+        venue: 'IIT Gandhinagar · Targeting journal submission',
       },
       {
         title: 'A Novel Design Approach for Pressure Drop Reduction in TPMS-Based Heat Exchangers',
         authors: <>Neev Kansara, <span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Pavan Kumar Gurrala</>,
-        venue: 'PDEU · targeting journal submission within 6 months',
+        venue: 'PDEU · Targeting journal submission',
+      },
+    ],
+  },
+  {
+    status: 'Patent Applications Under Review',
+    tone: 'live',
+    unit: 'patent application',
+    items: [
+      {
+        title: 'Self-Aligning Slider–Rotary Linkage Exoskeleton Mechanism for Post-Stroke Hand Rehabilitation',
+        authors: <>Inventors: Dev Pateliya, Darsh Dobariya, <span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Nilavjyoti Sarmah</>,
+        venue: 'Patent Application · Under Review',
+      },
+      {
+        title: 'High-Precision Launch Mount for Small Rockets Featuring Gear-Driven Angular Control',
+        authors: <>Inventors: Priyank Patel, Rudra Gondalia, Dhroov Simpi, <span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Neev Kansara, Kishan Fuse, Bhasuru Abhinaya Srinivas</>,
+        venue: 'Patent Application · Under Review',
       },
     ],
   },
@@ -75,7 +93,7 @@ export default function Publications() {
     <>
       <Seo
         title="Publications | Ayush Singh"
-        description="Ayush Singh's research papers across additive manufacturing, thermal systems, and biomedical design — including published work on hot cracking in LPBF (ASME IMECE 2025), accepted papers on ANN-based distillation modeling and reverse-osmosis optimization, and papers under review on mandibular implants and 3D-printed batteries."
+        description="Ayush Singh's research publications across computational fluid dynamics, thermal systems, additive manufacturing, and biomedical design, alongside manuscripts in preparation and patent applications under review."
         path="/publications"
       />
 
@@ -87,8 +105,8 @@ export default function Publications() {
         <header className={styles.header}>
           <h1>Publications</h1>
           <p className={styles.intro}>
-            Seven papers, four stages of the pipeline &mdash; from a first published conference
-            paper to two more still finding their final shape.
+            Eight research papers across four stages of the publication
+            pipeline, alongside two patent applications under review.
           </p>
         </header>
 
@@ -99,7 +117,10 @@ export default function Publications() {
                 {group.status}
               </span>
               <span className={styles.groupCount}>
-                {group.items.length} {group.items.length === 1 ? 'paper' : 'papers'}
+                {group.items.length}{' '}
+                {group.unit
+                  ? (group.items.length === 1 ? group.unit : `${group.unit}s`)
+                  : (group.items.length === 1 ? 'paper' : 'papers')}
               </span>
             </div>
 
@@ -109,11 +130,18 @@ export default function Publications() {
                   <h3 className={styles.pubTitle}>{item.title}</h3>
                   <p className={styles.pubAuthors}>{item.authors}</p>
                   <p className={styles.pubVenue}>{item.venue}</p>
-                  <p className={styles.pubDoi}>
-                    <a href={item.doi} target="_blank" rel="noopener noreferrer" className={styles.pubLink}>
-                      {item.doi}
-                    </a>
-                  </p>
+                  {item.doi && (
+                    <p className={styles.pubDoi}>
+                      <a
+                        href={item.doi}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.pubLink}
+                      >
+                        {item.doi}
+                      </a>
+                    </p>
+                  )}
                 </li>
               ))}
             </ol>

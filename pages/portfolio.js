@@ -20,6 +20,7 @@ const UNIVERSITIES = {
   rochester: 'Rochester Institute of Technology',
   cornell: 'Cornell',
   gatech: 'Georgia Tech',
+  tufts: 'Tufts University',
 }
 
 const TESTIMONIALS = [
