@@ -5,7 +5,7 @@ import Seo from '@/components/Seo'
 const COMPETENCIES = [
   {
     heading: 'Simulation & CAD',
-    items: ['Ansys Fluent', 'N-Topology', 'OpenFOAM', 'Ansys Mechanical (FEA)', 'SolidWorks', 'Siemens NX', 'Fusion 360', 'MATLAB'],
+    items: ['Ansys Fluent', 'N-Topology', 'OpenFOAM (basics)', 'Ansys Mechanical (FEA)', 'SolidWorks', 'Siemens NX', 'Fusion 360', 'MATLAB'],
   },
   {
     heading: 'Manufacturing & Fabrication',

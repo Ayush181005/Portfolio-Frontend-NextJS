@@ -114,7 +114,7 @@ const BUILDS = [
       'I co-founded Team Zenith and worked as systems and analysis engineer (now advisor). Airframe and motor-fitting design, trajectory analysis, electronics subsystems and launch-pad design and fabrication were all done in-house.',
       'Design cleared the Flight Readiness Review; the team was a finalist at the national competition (ISRO / IN-SPACe).',
       'Target: 1 km altitude with a 1 kg payload.',
-      'Raised ₹3,00,000 in sponsorship and managed about ₹1 lakh in team funds.',
+      'Raised ₹3,50,000 in sponsorship and managed about ₹1 lakh in team funds.',
     ],
     photo: '/gallery/rocket2.jpg'
   },

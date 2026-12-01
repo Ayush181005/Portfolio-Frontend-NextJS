@@ -9,7 +9,7 @@ const EXPERIENCE = [
     org: 'Department of Civil Engineering, IIT Gandhinagar',
     period: 'May 2025 — Present',
     points: [
-      'Selected for SRIP internship (~0.4% selection rate), continued as an Undergraduate Research Fellow in the group',
+      'Selected for SRIP internship (~0.3% selection rate), continued as an Undergraduate Research Fellow in the group',
       'VOF-based CFD simulation of avalanche flow (Bingham plastic) in Ansys Fluent, validated to within 5% of experimental data',
       'Structural testing of 2 lattice geometries — reduced peak impact force by up to 30%',
       <>
@@ -139,7 +139,7 @@ const COMPLETE_PROJECTS = [
     points: [
       'Designed and 3D-printed a patient-specific mandibular implant technique that removes the need for a bone graft entirely',
       'Applied and tested successfully in a live case — a tumour patient',
-      'Paper accepted and recommended for journal at ICEDMAM 2026',
+      'Paper accepted and recommended for journal at ICEDMAM 2026 (The manuscript was initially submitted to ICRAMIE 2027, but that submission was subsequently withdrawn)',
     ],
     stage: { currentIndex: 5, complete: true, completeLabel: 'Accepted · ICEDMAM 2026'},
   },
@@ -154,7 +154,7 @@ const EARLIER_WORK = [
   {
     title: 'Additive Manufacturing of Batteries: Recent Trends and Challenges (review)',
     advisor: 'Dr. Ojas Satbhai, PDEU',
-    note: 'Under review, ICTEA — presented as lead coordinator at the 1st International Battery Symposium',
+    note: 'Under review, ICTEA, presented as lead coordinator at the 1st International Battery Symposium',
   },
 ]
 

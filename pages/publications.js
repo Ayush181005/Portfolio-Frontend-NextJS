@@ -38,7 +38,7 @@ const GROUPS = [
       {
         title: '3D-Printed Mandibular Implants Without a Bone Graft: A Novel Surgical Technique',
         authors: <><span className={styles.authorHighlight}><b>Ayush Singh</b></span>, Neev Kansara, Pavan Kumar Gurrala</>,
-        venue: 'Conference Paper, ICEDMAM 2026',
+        venue: 'Conference Paper, ICEDMAM 2026 (The manuscript was initially submitted to ICRAMIE 2027, but that submission was subsequently withdrawn)',
       },
     ],
   },
@@ -105,8 +105,7 @@ export default function Publications() {
         <header className={styles.header}>
           <h1>Publications</h1>
           <p className={styles.intro}>
-            Eight research papers across four stages of the publication
-            pipeline, alongside two patent applications under review.
+            I have explored various domains across mechanical engineering and now want to go deeper into fluid mechanics and architected materials.
           </p>
         </header>
 

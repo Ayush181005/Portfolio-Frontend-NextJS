@@ -160,7 +160,7 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <span className={styles.figureCaption}><b>Fig. 1.</b> Ayush presenting his paper on additive manufacturing of batteries at the International Symposium on Battery Technology, ICTEA, 2023 <a href="#ref1">[1]</a></span>
+              <span className={styles.figureCaption}><b>Fig. 1.</b> Ayush presenting his paper on additive manufacturing of batteries at the International Symposium on Battery Technology, ICTEA, 2024 <a href="#ref1">[1]</a></span>
             </div>
           </div>
         </section>

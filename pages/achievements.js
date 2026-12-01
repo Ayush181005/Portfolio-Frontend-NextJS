@@ -49,7 +49,7 @@ const TIMELINE = [
       },
       {
         title: 'Finalist, National Model Rocketry India competition',
-        detail: 'FRR-approved design; secured ₹3,00,000 in sponsorship',
+        detail: 'FRR-approved design; secured ₹3,50,000 in sponsorship',
       },
     ],
   },
