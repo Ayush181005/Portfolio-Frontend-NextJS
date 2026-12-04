@@ -1,69 +1,102 @@
-.header {
-  max-width: 680px;
-  margin-bottom: 50px;
-}
-
-.intro {
-  margin-top: 10px;
-  font-size: 15.5px;
-}
-
-/* -------- experience timeline -------- */
-
-.experienceSection {
-  margin-bottom: 64px;
-}
-
-.timelineList {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  margin-top: 14px;
-}
-
-.timelineItem {
-  padding: 20px 24px;
-  background: var(--bg-panel);
-  border: 1px solid var(--rule);
-  border-radius: var(--border-radius);
-}
-
-.timelineHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-
-.timelineHead h3 {
-  font-size: 1.05rem;
-}
-
-.timelinePeriod {
+.header { max-width: 680px; margin-bottom: 56px; }
+.intro { margin-top: 10px; font-size: 15.5px; }
+.scrollHint {
+  margin-top: 18px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--brass);
-  white-space: nowrap;
-}
-
-.timelineOrg {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-faint);
-  margin-bottom: 12px;
 }
 
-/* -------- shared pointer list -------- */
+.chapter { margin-bottom: 96px; scroll-margin-top: 90px; }
+.chapterIntro { max-width: 62ch; font-size: 14.5px; margin: 10px 0 26px; }
+.subHead {
+  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 34px 0 14px;
+}
 
-.pointList {
-  list-style: none;
-  display: flex;
+/* ================= background blueprint + progress ================= */
+
+.blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --grid: color-mix(in srgb, var(--blue) 9%, transparent);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
+          mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
+  transition: background-size 0.9s ease, opacity 0.9s ease;
+}
+/* each chapter changes the "drawing scale" */
+.blueprint[data-chapter='flagship'] { background-size: 72px 72px; opacity: 1; }
+.blueprint[data-chapter='research']  { background-size: 32px 32px; opacity: 0.85; }
+.blueprint[data-chapter='beyond']    { background-size: 56px 56px; opacity: 0.55; }
+
+.progressBar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--brass);
+  transform-origin: 0 50%;
+  z-index: 50;
+}
+
+/* ================= chapter rail (desktop) ================= */
+
+.rail {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
   flex-direction: column;
-  gap: 8px;
+  gap: 18px;
+  z-index: 20;
 }
+@media (min-width: 1280px) { .rail { display: flex; } }
 
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.railNum { color: var(--brass); }
+.railLabel {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.3s ease;
+}
+.railItem:hover, .railActive { opacity: 1; color: var(--ink); }
+.railItem:hover .railLabel, .railActive .railLabel { max-width: 120px; }
+
+/* ================= scroll reveal ================= */
+
+:global(.reveal) {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:global(.reveal.revealIn) { opacity: 1; transform: none; }
+
+/* ================= shared ================= */
+
+.pointList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .pointList li {
   position: relative;
   padding-left: 18px;
@@ -71,163 +104,195 @@
   line-height: 1.6;
   color: var(--ink-muted);
 }
-
 .pointList li::before {
   content: '▸';
   position: absolute;
-  left: 0;
+  left: 0; top: 2px;
   color: var(--brass);
   font-size: 12px;
-  top: 2px;
 }
-
-/* -------- projects -------- */
-
-.projectsSection {
-  margin-bottom: 60px;
-}
-
-.cardGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 16px;
-}
-
-.card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 26px;
-  background: var(--bg-panel);
-  border: 1px solid var(--rule);
-  border-radius: var(--border-radius);
-  scroll-margin-top: 100px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.card:hover {
-  border-color: var(--rule-strong);
-  background: var(--bg-panel-raised);
-}
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  gap: 10px;
-}
-
-.fieldPill {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--blue);
-  border: 1px solid var(--blue-dim);
-  padding: 4px 9px;
-  border-radius: 999px;
-}
-
-.duration {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-faint);
-  white-space: nowrap;
-}
-
-.cardTitle {
-  font-size: 1.15rem;
-  line-height: 1.35;
-  margin-bottom: 6px;
-}
-
-.advisorLine {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--ink-faint);
-  margin-bottom: 16px;
-}
-
-.advisorLink {
+.link {
   color: var(--ink-muted);
   text-decoration: underline;
   text-decoration-color: var(--rule-strong);
   text-underline-offset: 3px;
 }
-.advisorLink:hover {
-  color: var(--blue);
-}
+.link:hover { color: var(--blue); }
 
-.org {
-  color: var(--ink-faint);
-}
+/* ================= TIER 1: stacking flagship cards ================= */
 
-.card .pointList {
-  margin-bottom: 4px;
-}
+.stack { margin-top: 16px; }
 
-.badge {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-top: 14px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.03em;
-  color: var(--brass);
-  background: var(--brass-wash);
+.flagCard {
+  --cover: 0;
+  position: sticky;
+  top: calc(84px + var(--i) * 22px);
+  margin-bottom: 38vh;
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover) * 0.05));
+  filter: brightness(calc(1 - var(--cover) * 0.25));
+  will-change: transform;
+}
+.flagCard:last-child { margin-bottom: 0; }
+
+.flagInner {
+  position: relative;
+  padding: 30px 32px 32px;
+  background: var(--bg-panel-raised, var(--bg-panel));
   border: 1px solid var(--brass-dim);
-  padding: 5px 10px;
-  border-radius: 5px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+.flagInner::before,
+.flagInner::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border: 1px solid var(--brass);
+  pointer-events: none;
+}
+.flagInner::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.flagInner::after  { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+.flagHead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.flagIndex { color: var(--brass); font-size: 20px; letter-spacing: 0.02em; }
+.flagIndex i { font-style: normal; font-size: 11px; color: var(--ink-faint); }
+.flagKicker { text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); }
+.flagPeriod { margin-left: auto; color: var(--ink-faint); white-space: nowrap; }
+
+.flagBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 32px;
+}
+.flagTitle { font-size: 1.55rem; line-height: 1.25; margin-bottom: 8px; }
+.flagRole { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+.flagOrg {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
 }
 
-/* -------- earlier work -------- */
-
-.earlierSection {
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
-}
-
-.earlierList {
+.metrics {
   display: flex;
   flex-direction: column;
-  margin-top: 14px;
-}
-
-.earlierItem {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 16px;
-  align-items: baseline;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
+  padding-left: 24px;
+  border-left: 1px dashed var(--rule-strong);
 }
-
-.earlierItem h4 {
-  font-size: 14.5px;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.4;
+.metric dt {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  color: var(--brass);
+  line-height: 1.1;
 }
+.metric dd { margin: 4px 0 0; font-size: 12px; color: var(--ink-faint); }
 
-.earlierAdvisor {
+/* ================= TIER 2: research grid ================= */
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.cardGrid > :global(.reveal) { display: flex; }
+.cardGrid > :global(.reveal) > * { flex: 1; }
+
+/* ================= TIER 3: ledger ================= */
+
+.ledger { display: flex; flex-direction: column; gap: 34px; }
+.ledgerGroupTitle {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-faint);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-.earlierNote {
-  font-size: 13px;
-  color: var(--ink-muted);
+.ledgerRow { border-bottom: 1px solid var(--rule); }
+.ledgerHead {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 20px;
+  gap: 18px;
+  align-items: baseline;
+  width: 100%;
+  padding: 15px 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
 }
+button.ledgerHead { cursor: pointer; }
+button.ledgerHead:hover .ledgerText strong { color: var(--blue); }
+.ledgerPeriod {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.ledgerText { display: flex; flex-direction: column; gap: 3px; }
+.ledgerText strong { font-size: 14.5px; font-weight: 500; color: var(--ink); transition: color 0.15s ease; }
+.ledgerText em { font-style: normal; font-size: 13px; color: var(--ink-muted); }
+.ledgerChevron {
+  font-family: var(--font-mono);
+  color: var(--brass);
+  transition: transform 0.25s ease;
+  text-align: center;
+}
+.ledgerOpen .ledgerChevron { transform: rotate(45deg); }
+.ledgerPanel { padding: 0 4px 18px 128px; }
+
+/* outreach + memberships */
+.outreachWrap { margin-top: 40px; }
+.outreachCard {
+  display: block;
+  padding: 22px 24px;
+  background: var(--bg-panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--border-radius);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.outreachCard:hover { border-color: var(--blue-dim); background: var(--bg-panel-raised); }
+.outreachCard h3 { font-size: 1rem; color: var(--blue); margin-bottom: 6px; }
+.outreachCard p { font-size: 13.5px; max-width: 62ch; }
+.membershipWrap { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+
+/* ================= responsive + motion ================= */
 
 @media (max-width: 860px) {
-  .cardGrid {
-    grid-template-columns: 1fr;
+  .cardGrid { grid-template-columns: 1fr; }
+  .flagBody { grid-template-columns: 1fr; gap: 22px; }
+  .metrics {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--rule-strong);
   }
-  .earlierItem {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
+  .flagInner { padding: 24px 20px 26px; }
+  .flagTitle { font-size: 1.25rem; }
+  .flagCard { margin-bottom: 24vh; top: calc(76px + var(--i) * 14px); }
+  .ledgerHead { grid-template-columns: 1fr 20px; }
+  .ledgerPeriod { grid-column: 1 / -1; }
+  .ledgerPanel { padding-left: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flagCard { transform: none !important; filter: none !important; }
+  :global(.reveal) { opacity: 1; transform: none; transition: none; }
+  .blueprint { transition: none; }
 }

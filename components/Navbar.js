@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { href: '/experience', label: 'Experience' },
   { href: '/publications', label: 'Publications' },
   { href: '/achievements', label: 'Achievements' },
-  { href: '/involvement', label: 'Involvement' },
   { href: '/portfolio', label: 'Portfolio', highlight:true },
   { href: '/contact', label: 'Contact' },
 ]
